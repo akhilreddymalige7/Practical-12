@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marwadi University — Vision, Mission, Outcomes</title>
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary: #004d99;
+      --accent: #ffc107;
+      --muted: #6c757d;
+      --card-shadow: 0 12px 30px rgba(2,10,40,0.08);
+      --radius-lg: 16px;
+    }
+
+    body{
+      font-family: "Poppins", sans-serif;
+      background: #f8f9fa;
+      color: #222;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(90deg, var(--primary), #0077d6);
+      box-shadow: 0 6px 18px rgba(2,10,40,0.12);
+    }
+    .navbar-brand { font-weight:700; color:#fff; }
+    .nav-link { color: rgba(255,255,255,0.95) !important; font-weight:500; }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      color: #fff;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      background-image: url('https://media.glassdoor.com/l/cb/f9/ae/a9/main-building.jpg'); /* provided image */
+      background-size: 100%; /* enlarged/zoomed - change this if you want more/less zoom */
+      background-position: center center;
+      background-repeat: no-repeat;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      overflow: hidden;
+    }
+    /* dark overlay for legibility */
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));
+      z-index: 0;
+    }
+    #hero .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    #hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    #hero p.lead {
+      color: #f0f4f8;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      margin-bottom: 1rem;
+    }
+    .btn-cta {
+      background: var(--accent);
+      color: #222;
+      border-radius: 999px;
+      padding: 0.6rem 1.6rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(255,193,7,0.12);
+    }
+    .btn-cta:hover { transform: translateY(-3px); }
+
+    /* SECTIONS */
+    section { padding: 4.5rem 0; }
+    .section-header { margin-bottom: 2rem; }
+    h2.sec-title {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    p.sec-sub { color: var(--muted); }
+
+    /* CARD STYLE */
+    .mu-card {
+      border: none;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    .mu-card .card-body { padding: 1.6rem; }
+
+    /* COURSE OUTCOMES TABLE */
+    .outcomes-table th {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+    }
+    .outcomes-table td { vertical-align: top; }
+
+    /* GALLERY */
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .gallery-grid img:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(2,10,40,0.12);
+    }
+
+    /* FEATURES */
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,77,153,0.08), rgba(0,123,255,0.06));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    footer {
+      background: #0b1220;
+      color: rgba(255,255,255,0.9);
+      padding: 2.5rem 0;
+    }
+
+    /* RESPONSIVE TWEAKS */
+    @media (max-width: 991px){
+      #hero { background-size: 190%; min-height: 58vh; }
+      .gallery-grid img { height: 180px; }
+    }
+    @media (max-width: 575px){
+      #hero { background-size: 220%; min-height: 52vh; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+      .gallery-grid img { height: 140px; }
+      .feature-icon { width:52px; height:52px; font-size:1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="https://www.marwadiuniversity.ac.in/wp-content/themes/marwadi/assets/images/logo-min.png" alt="MU" height="34" class="me-2" />
+        <div>
+          Marwadi <div style="font-weight:300; font-size:0.9rem;">University</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#vision">Vision</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mission">Mission</a></li>
+          <li class="nav-item"><a class="nav-link" href="#outcomes">Course Outcomes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-light btn-sm" href="https://admissions.marwadiuniversity.ac.in/" target="_blank">Apply Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero">
+    <div class="container hero-inner">
+      <div class="row align-items-center">
+        <div class="col-lg-7 text-start">
+          <h1 class="fw-bold">Marwadi University — Shaping Industry-Ready Leaders</h1>
+          <p class="lead">Excellence in professional education, research and innovation. Strong industry-academia linkages, experiential learning and a global outlook.</p>
+          <div class="d-flex gap-2">
+            <a href="#outcomes" class="btn btn-cta"><i class="fas fa-graduation-cap me-2"></i>Explore Programs</a>
+            <a href="#gallery" class="btn btn-outline-light"><i class="fas fa-images me-2"></i>View Campus</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block text-end">
+          <!-- Decorative card on hero -->
+          <div class="card mu-card shadow-lg" style="width: 320px; margin-left: auto; background: rgba(255,255,255,0.95); color:#123;">
+            <div class="card-body">
+              <h5 class="mb-1" style="color:var(--primary)">Admissions 2025</h5>
+              <p class="mb-2" style="color:var(--muted)">Apply for UG / PG / Diplomas — scholarships available.</p>
+              <a class="btn btn-primary btn-sm" href="https://admissions.marwadiuniversity.ac.in/" target="_blank">Start Application</a>
+              <hr />
+              <div class="d-flex gap-3 align-items-center">
+                <div>
+                  <div style="font-weight:700; font-size:1.1rem;">45+</div>
+                  <small class="text-muted">Programs</small>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:1.1rem;">190+</div>
+                  <small class="text-muted">Industry Partners</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- VISION & MISSION -->
+  <section id="vision" class="pt-5">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="sec-title">Vision & Mission</h2>
+        <p class="sec-sub">Committed to nurturing professionals with knowledge, values and a vision to transform society.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card mu-card h-100">
+            <div class="card-body">
+              <h4 class="mb-3"><i class="fas fa-eye text-primary me-2"></i> Vision</h4>
+              <p>To be a globally recognized center of excellence in professional education, research and innovation — producing future-ready leaders and entrepreneurs who create positive social impact.</p>
+              <hr />
+              <p class="mb-0 text-muted"><small><i class="fas fa-bullseye me-1"></i> Focus areas: Research-led learning, ethical leadership, industry-aligned curricula.</small></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card mu-card h-100">
+            <div class="card-body">
+              <h4 class="mb-3"><i class="fas fa-bullseye text-primary me-2"></i> Mission</h4>
+              <ul class="mb-0">
+                <li>Deliver high-quality technical and professional education with industry-relevant skills.</li>
+                <li>Cultivate interdisciplinary research and innovation with societal impact.</li>
+                <li>Ensure holistic student development for employability and entrepreneurship.</li>
+                <li>Foster sustainable growth and ethical values in all academic pursuits.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE OUTCOMES -->
+  <section id="outcomes" class="bg-white">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="sec-title">Sample Course Outcomes (COs)</h2>
+        <p class="sec-sub">Representative learning outcomes for undergraduate engineering programs.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-xl-10">
+          <div class="card mu-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-borderless outcomes-table mb-0">
+                  <thead>
+                    <tr>
+                      <th style="width:120px">Code</th>
+                      <th>Learning Outcome Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>CO1</strong></td>
+                      <td><strong>Engineering Knowledge:</strong> Apply the knowledge of mathematics, science, engineering fundamentals, and engineering specialization to solve complex engineering problems.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>CO2</strong></td>
+                      <td><strong>Problem Analysis:</strong> Identify, formulate, review literature, and analyze complex engineering problems using first principles.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>CO3</strong></td>
+                      <td><strong>Design/Development:</strong> Design solutions for complex engineering problems and design systems considering safety, environment and societal factors.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>CO4</strong></td>
+                      <td><strong>Investigations:</strong> Use research-based knowledge and methods including experiments and data analysis to reach valid conclusions.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>CO5</strong></td>
+                      <td><strong>Modern Tools:</strong> Create and apply appropriate techniques and modern engineering & IT tools to complex engineering activities with understanding of limitations.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>CO6</strong></td>
+                      <td><strong>Engineer & Society:</strong> Apply reasoning informed by contextual knowledge to assess societal, health, safety, legal and cultural issues.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="p-4 text-end">
+                <a class="btn btn-outline-primary" href="https://www.marwadiuniversity.ac.in/courses/" target="_blank">View Programs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES & FACILITIES -->
+  <section id="facilities">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="sec-title">Facilities & Highlights</h2>
+        <p class="sec-sub">Industry-grade labs, research centres and student-first campus life.</p>
+      </div>
+
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-12 d-flex align-items-start bg-white p-3 rounded-3 mu-card">
+              <div class="feature-icon"><i class="fas fa-flask"></i></div>
+              <div>
+                <h5 class="mb-1">Industry Labs & Research</h5>
+                <p class="mb-0 text-muted">Labs equipped with cutting-edge equipment and strong industry collaborations for hands-on projects.</p>
+              </div>
+            </div>
+
+            <div class="col-12 d-flex align-items-start bg-white p-3 rounded-3 mu-card">
+              <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+              <div>
+                <h5 class="mb-1">Placement & Internships</h5>
+                <p class="mb-0 text-muted">Dedicated placement cell with ties to top recruiters and continuous skill-development workshops.</p>
+              </div>
+            </div>
+
+            <div class="col-12 d-flex align-items-start bg-white p-3 rounded-3 mu-card">
+              <div class="feature-icon"><i class="fas fa-globe"></i></div>
+              <div>
+                <h5 class="mb-1">Global Exposure</h5>
+                <p class="mb-0 text-muted">Collaborations, student exchange opportunities and international conferences for global learning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1350&q=80"
+               alt="Library interior" class="img-fluid rounded-3 shadow-sm" style="max-height:360px; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="bg-white">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="sec-title">Campus Gallery</h2>
+        <p class="sec-sub">A peek into campus life, classrooms and events.</p>
+      </div>
+
+      <div class="row g-3 gallery-grid">
+        <div class="col-sm-6 col-md-4">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1350&q=80" alt="Campus aerial" class="rounded-3">
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <img src="https://images.squarespace-cdn.com/content/v1/59650f73be659443d46c1424/1502982147181-M1DHM6J0JP5VVVKAKZBJ/image-asset.jpeg" alt="Lecture hall" class="rounded-3">
+        </div>
+        <div class="col-sm-6 col-md-4">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1350&q=80" alt="Students" class="rounded-3">
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a class="btn btn-outline-secondary" href="https://www.marwadiuniversity.ac.in/gallery/" target="_blank">Full Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-5">
+          <h5 style="color:#fff">Marwadi University</h5>
+          <p class="text-muted" style="color:rgba(255,255,255,0.75)">Rajkot, Gujarat • Excellence in professional education since 2008.</p>
+          <p class="mb-0"><a href="https://www.marwadiuniversity.ac.in/contact/" target="_blank" style="color:rgba(255,255,255,0.9)">Contact us</a> &nbsp; • &nbsp; <a href="#" style="color:rgba(255,255,255,0.9)">Privacy</a></p>
+        </div>
+
+        <div class="col-md-4">
+          <h6 style="color:#fff">Quick Links</h6>
+          <ul class="list-unstyled text-muted">
+            <li><a href="#vision" style="color:rgba(255,255,255,0.85)">Vision & Mission</a></li>
+            <li><a href="#outcomes" style="color:rgba(255,255,255,0.85)">Course Outcomes</a></li>
+            <li><a href="https://www.marwadiuniversity.ac.in/courses/" target="_blank" style="color:rgba(255,255,255,0.85)">Programs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-3 text-md-end">
+          <h6 style="color:#fff">Follow</h6>
+          <div class="d-flex gap-2 justify-content-md-end">
+            <a href="https://www.facebook.com/MarwadiUniversity/" target="_blank" class="btn btn-light btn-sm"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/school/marwadi-university/" target="_blank" class="btn btn-light btn-sm"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/marwadiuniversity/" target="_blank" class="btn btn-light btn-sm"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color:rgba(255,255,255,0.06)" />
+      <div class="text-center small">© 2025 Marwadi University. Designed with <i class="fas fa-heart text-danger"></i> by Nova (AI Assistant)</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
